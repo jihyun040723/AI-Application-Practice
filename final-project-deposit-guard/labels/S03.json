@@ -1,0 +1,154 @@
+{
+  "sample_id": "S03",
+  "scenario": "채권최고액이 시세의 70%인 과다 근저당",
+  "pdf": "samples/S03.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1102-2018-011520",
+      "address": "서울특별시 관악구 신림동 1422-15",
+      "building_name": "신림센트럴오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 299.35
+        },
+        {
+          "floor": "3층",
+          "area_m2": 303.17
+        },
+        {
+          "floor": "4층",
+          "area_m2": 300.58
+        },
+        {
+          "floor": "5층",
+          "area_m2": 303.79
+        },
+        {
+          "floor": "6층",
+          "area_m2": 305.39
+        },
+        {
+          "floor": "7층",
+          "area_m2": 301.69
+        },
+        {
+          "floor": "8층",
+          "area_m2": 299.84
+        },
+        {
+          "floor": "9층",
+          "area_m2": 298.92
+        },
+        {
+          "floor": "10층",
+          "area_m2": 298.46
+        },
+        {
+          "floor": "11층",
+          "area_m2": 298.23
+        },
+        {
+          "floor": "12층",
+          "area_m2": 302.61
+        },
+        {
+          "floor": "13층",
+          "area_m2": 304.8
+        },
+        {
+          "floor": "14층",
+          "area_m2": 305.9
+        },
+        {
+          "floor": "15층",
+          "area_m2": 306.45
+        }
+      ],
+      "household_count": null,
+      "unit": "제12층 제1203호",
+      "exclusive_area_m2": 27.45
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2018-07-02",
+        "receipt_no": "제24410호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사신림종합건설",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2022-11-03",
+        "receipt_no": "제40558호",
+        "cause_date": "2022-10-14",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "박준호",
+        "authority": null,
+        "trust_no": null,
+        "price": 198000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2023-02-14",
+        "receipt_no": "제5521호",
+        "cause_date": "2023-02-14",
+        "cause": "설정계약",
+        "max_claim": 140000000,
+        "debtor": "박준호",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "박준호",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 1,
+    "active_mortgage_total": 140000000,
+    "mortgage_to_market_ratio": 0.7,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": "2023-02-14"
+  },
+  "user_inputs": {
+    "market_price": 200000000,
+    "deposit": 20000000,
+    "monthly_rent": 500000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "위험",
+  "expected_flags": [
+    "MORTGAGE_RATIO_HIGH"
+  ],
+  "reason": "근저당 140,000,000 / 시세 200,000,000 = 70%"
+}

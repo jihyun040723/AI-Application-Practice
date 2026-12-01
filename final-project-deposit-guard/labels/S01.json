@@ -1,0 +1,117 @@
+{
+  "sample_id": "S01",
+  "scenario": "근저당 없는 깨끗한 오피스텔",
+  "pdf": "samples/S01.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1102-2019-003841",
+      "address": "서울특별시 관악구 봉천동 1601-3",
+      "building_name": "한빛오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 305.11
+        },
+        {
+          "floor": "3층",
+          "area_m2": 306.05
+        },
+        {
+          "floor": "4층",
+          "area_m2": 306.52
+        },
+        {
+          "floor": "5층",
+          "area_m2": 306.76
+        },
+        {
+          "floor": "6층",
+          "area_m2": 306.88
+        },
+        {
+          "floor": "7층",
+          "area_m2": 302.44
+        },
+        {
+          "floor": "8층",
+          "area_m2": 300.22
+        },
+        {
+          "floor": "9층",
+          "area_m2": 299.11
+        },
+        {
+          "floor": "10층",
+          "area_m2": 303.05
+        }
+      ],
+      "household_count": null,
+      "unit": "제5층 제502호",
+      "exclusive_area_m2": 25.12
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2019-03-05",
+        "receipt_no": "제11021호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사한빛건설",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2019-05-12",
+        "receipt_no": "제15873호",
+        "cause_date": "2019-04-30",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "김민수",
+        "authority": null,
+        "trust_no": null,
+        "price": 182000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "김민수",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 0,
+    "active_mortgage_total": 0,
+    "mortgage_to_market_ratio": 0.0,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": null
+  },
+  "user_inputs": {
+    "market_price": 200000000,
+    "deposit": 10000000,
+    "monthly_rent": 550000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "상대적 안전",
+  "expected_flags": [
+    "NO_MORTGAGE"
+  ],
+  "reason": "을구 기록 없음, 갑구에 소유권 외 권리 없음"
+}

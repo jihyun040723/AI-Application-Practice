@@ -1,0 +1,130 @@
+{
+  "sample_id": "S09",
+  "scenario": "근저당 설정일이 2008년(소액임차인 기준 시점 경고)",
+  "pdf": "samples/S09.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1111-2006-001907",
+      "address": "서울특별시 노원구 공릉동 670-3",
+      "building_name": "공릉파크오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 303.14
+        },
+        {
+          "floor": "3층",
+          "area_m2": 300.57
+        },
+        {
+          "floor": "4층",
+          "area_m2": 299.28
+        },
+        {
+          "floor": "5층",
+          "area_m2": 298.64
+        },
+        {
+          "floor": "6층",
+          "area_m2": 302.82
+        },
+        {
+          "floor": "7층",
+          "area_m2": 304.91
+        },
+        {
+          "floor": "8층",
+          "area_m2": 305.95
+        },
+        {
+          "floor": "9층",
+          "area_m2": 301.97
+        }
+      ],
+      "household_count": null,
+      "unit": "제4층 제402호",
+      "exclusive_area_m2": 26.3
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2006-04-10",
+        "receipt_no": "제15530호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사공릉건설",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2007-11-26",
+        "receipt_no": "제52210호",
+        "cause_date": "2007-11-02",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "서민재",
+        "authority": null,
+        "trust_no": null,
+        "price": 98000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2008-03-14",
+        "receipt_no": "제10433호",
+        "cause_date": "2008-03-14",
+        "cause": "설정계약",
+        "max_claim": 60000000,
+        "debtor": "서민재",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "서민재",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 1,
+    "active_mortgage_total": 60000000,
+    "mortgage_to_market_ratio": 0.3,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": "2008-03-14"
+  },
+  "user_inputs": {
+    "market_price": 200000000,
+    "deposit": 50000000,
+    "monthly_rent": 300000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "주의",
+  "expected_flags": [
+    "OLD_BASE_DATE"
+  ],
+  "reason": "소액임차인 판단은 최선순위 담보물권 설정일(2008-03-14) 기준: 당시 서울 4천만원 이하만 해당, 보증금 5천만원은 지금 기준으론 소액이어도 최우선변제 대상 아님"
+}

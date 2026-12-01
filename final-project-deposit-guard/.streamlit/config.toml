@@ -1,0 +1,21 @@
+[server]
+# run.bat: this PC only. run_phone.bat overrides with --server.address 0.0.0.0
+address = "localhost"
+port = 8501
+headless = true
+# 등기부 사진 4장 + PDF 여유분 (MB)
+maxUploadSize = 50
+# phones on Wi-Fi reconnect often; keep the default protections on
+enableXsrfProtection = true
+enableCORS = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# small screens: hide developer menu clutter
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1C7ED6"

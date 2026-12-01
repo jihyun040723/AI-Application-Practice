@@ -1,0 +1,118 @@
+{
+  "sample_id": "S08",
+  "scenario": "다가구 15세대, 전원 소액임차인",
+  "pdf": "samples/S08.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "건물",
+      "unique_no": "1147-2012-008831",
+      "address": "서울특별시 동작구 흑석동 220-45",
+      "building_name": null,
+      "structure": "철근콘크리트구조",
+      "usage": "다가구주택",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 118.2
+        },
+        {
+          "floor": "2층",
+          "area_m2": 126.55
+        },
+        {
+          "floor": "3층",
+          "area_m2": 128.27
+        },
+        {
+          "floor": "4층",
+          "area_m2": 129.13
+        },
+        {
+          "floor": "5층",
+          "area_m2": 125.06
+        }
+      ],
+      "household_count": 15,
+      "unit": null,
+      "exclusive_area_m2": null
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2012-06-25",
+        "receipt_no": "제25510호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사흑석주택",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2013-02-04",
+        "receipt_no": "제4471호",
+        "cause_date": "2013-01-15",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "오세진",
+        "authority": null,
+        "trust_no": null,
+        "price": 780000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2020-03-16",
+        "receipt_no": "제11092호",
+        "cause_date": "2020-03-16",
+        "cause": "설정계약",
+        "max_claim": 400000000,
+        "debtor": "오세진",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "오세진",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 1,
+    "active_mortgage_total": 400000000,
+    "mortgage_to_market_ratio": 0.4,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": "2020-03-16"
+  },
+  "user_inputs": {
+    "market_price": 1000000000,
+    "deposit": 50000000,
+    "monthly_rent": 400000,
+    "contract_date": "2026-12-01",
+    "other_tenants": {
+      "count": 14,
+      "deposit_total": 700000000,
+      "all_small_tenants": true
+    }
+  },
+  "expected_grade": "위험",
+  "expected_flags": [
+    "SMALL_TENANT_PRIORITY_EXCEEDS"
+  ],
+  "reason": "근저당 4억 + 다른 14세대 보증금 7억 > 시세 10억: 최우선변제 총액도 낙찰가 1/2 한도에 걸림"
+}

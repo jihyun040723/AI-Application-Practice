@@ -1,0 +1,160 @@
+{
+  "sample_id": "S06",
+  "scenario": "2개월 전 소유권 이전과 같은 날 근저당 설정",
+  "pdf": "samples/S06.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1105-2017-002267",
+      "address": "서울특별시 광진구 화양동 11-28",
+      "building_name": "화양스테이오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 306.18
+        },
+        {
+          "floor": "3층",
+          "area_m2": 302.09
+        },
+        {
+          "floor": "4층",
+          "area_m2": 304.54
+        },
+        {
+          "floor": "5층",
+          "area_m2": 301.27
+        },
+        {
+          "floor": "6층",
+          "area_m2": 299.63
+        },
+        {
+          "floor": "7층",
+          "area_m2": 303.31
+        },
+        {
+          "floor": "8층",
+          "area_m2": 300.65
+        },
+        {
+          "floor": "9층",
+          "area_m2": 299.32
+        },
+        {
+          "floor": "10층",
+          "area_m2": 298.66
+        },
+        {
+          "floor": "11층",
+          "area_m2": 302.83
+        },
+        {
+          "floor": "12층",
+          "area_m2": 304.91
+        },
+        {
+          "floor": "13층",
+          "area_m2": 301.45
+        }
+      ],
+      "household_count": null,
+      "unit": "제9층 제903호",
+      "exclusive_area_m2": 22.14
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2017-01-23",
+        "receipt_no": "제2981호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사화양개발",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2017-04-14",
+        "receipt_no": "제14402호",
+        "cause_date": "2017-03-30",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "윤도윤",
+        "authority": null,
+        "trust_no": null,
+        "price": 158000000,
+        "cancelled": false
+      },
+      {
+        "rank": "3",
+        "purpose": "소유권이전",
+        "receipt_date": "2026-10-02",
+        "receipt_no": "제40112호",
+        "cause_date": "2026-09-15",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "강다은",
+        "authority": null,
+        "trust_no": null,
+        "price": 205000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2026-10-02",
+        "receipt_no": "제40113호",
+        "cause_date": "2026-10-02",
+        "cause": "설정계약",
+        "max_claim": 63000000,
+        "debtor": "강다은",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "강다은",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 1,
+    "active_mortgage_total": 63000000,
+    "mortgage_to_market_ratio": 0.3,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": "2026-10-02"
+  },
+  "user_inputs": {
+    "market_price": 210000000,
+    "deposit": 10000000,
+    "monthly_rent": 600000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "위험",
+  "expected_flags": [
+    "RECENT_OWNER_SAME_DAY_MORTGAGE"
+  ],
+  "reason": "기준일 2개월 전 소유권 이전과 같은 날 근저당(접수번호 연속): 대출 끼고 산 갭투자 패턴"
+}

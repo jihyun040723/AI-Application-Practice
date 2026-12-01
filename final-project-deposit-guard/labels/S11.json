@@ -1,0 +1,134 @@
+{
+  "sample_id": "S11",
+  "scenario": "다른 부동산과 공동담보",
+  "pdf": "samples/S11.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1150-2019-010448",
+      "address": "서울특별시 강서구 화곡동 1043-2",
+      "building_name": "화곡그린오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 304.47
+        },
+        {
+          "floor": "3층",
+          "area_m2": 305.73
+        },
+        {
+          "floor": "4층",
+          "area_m2": 306.36
+        },
+        {
+          "floor": "5층",
+          "area_m2": 306.68
+        },
+        {
+          "floor": "6층",
+          "area_m2": 306.84
+        },
+        {
+          "floor": "7층",
+          "area_m2": 302.42
+        },
+        {
+          "floor": "8층",
+          "area_m2": 304.71
+        },
+        {
+          "floor": "9층",
+          "area_m2": 301.35
+        },
+        {
+          "floor": "10층",
+          "area_m2": 304.17
+        }
+      ],
+      "household_count": null,
+      "unit": "제5층 제503호",
+      "exclusive_area_m2": 21.95
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2019-10-21",
+        "receipt_no": "제44120호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사화곡건설",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2020-05-18",
+        "receipt_no": "제19982호",
+        "cause_date": "2020-04-29",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "노경민",
+        "authority": null,
+        "trust_no": null,
+        "price": 176000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2021-09-08",
+        "receipt_no": "제36650호",
+        "cause_date": "2021-09-08",
+        "cause": "설정계약",
+        "max_claim": 57000000,
+        "debtor": "노경민",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": "제2021-873호",
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "노경민",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 1,
+    "active_mortgage_total": 57000000,
+    "mortgage_to_market_ratio": 0.3,
+    "cancelled_entry_count": 0,
+    "joint_collateral": true,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": "2021-09-08"
+  },
+  "user_inputs": {
+    "market_price": 190000000,
+    "deposit": 10000000,
+    "monthly_rent": 520000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "주의",
+  "expected_flags": [
+    "JOINT_COLLATERAL"
+  ],
+  "reason": "공동담보목록 제2021-873호: 다른 부동산과 묶여 있어 이 호실에 배분될 채권액이 불확실"
+}

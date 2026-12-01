@@ -1,0 +1,149 @@
+{
+  "sample_id": "S04",
+  "scenario": "소유자가 신탁회사인 신탁등기",
+  "pdf": "samples/S04.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1101-2017-009934",
+      "address": "서울특별시 마포구 서교동 395-12",
+      "building_name": "서교드림오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 299.41
+        },
+        {
+          "floor": "3층",
+          "area_m2": 303.2
+        },
+        {
+          "floor": "4층",
+          "area_m2": 300.6
+        },
+        {
+          "floor": "5층",
+          "area_m2": 299.3
+        },
+        {
+          "floor": "6층",
+          "area_m2": 303.15
+        },
+        {
+          "floor": "7층",
+          "area_m2": 305.07
+        },
+        {
+          "floor": "8층",
+          "area_m2": 301.53
+        },
+        {
+          "floor": "9층",
+          "area_m2": 299.76
+        },
+        {
+          "floor": "10층",
+          "area_m2": 303.38
+        },
+        {
+          "floor": "11층",
+          "area_m2": 305.19
+        }
+      ],
+      "household_count": null,
+      "unit": "제6층 제607호",
+      "exclusive_area_m2": 24.66
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2017-09-11",
+        "receipt_no": "제38820호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사서교디앤씨",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2020-03-27",
+        "receipt_no": "제11206호",
+        "cause_date": "2020-03-02",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "정하늘",
+        "authority": null,
+        "trust_no": null,
+        "price": 210000000,
+        "cancelled": false
+      },
+      {
+        "rank": "3",
+        "purpose": "소유권이전",
+        "receipt_date": "2024-04-22",
+        "receipt_no": "제17733호",
+        "cause_date": "2024-04-22",
+        "cause": "신탁",
+        "holder_role": "수탁자",
+        "holder": "한빛자산신탁주식회사",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "3",
+        "purpose": "신탁",
+        "receipt_date": "2024-04-22",
+        "receipt_no": "제17733호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": null,
+        "holder": null,
+        "authority": null,
+        "trust_no": "제2024-1187호",
+        "price": null,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "한빛자산신탁주식회사",
+    "owner_is_trustee": true,
+    "has_seizure": false,
+    "active_mortgage_count": 0,
+    "active_mortgage_total": 0,
+    "mortgage_to_market_ratio": 0.0,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": null
+  },
+  "user_inputs": {
+    "market_price": 230000000,
+    "deposit": 10000000,
+    "monthly_rent": 650000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "위험",
+  "expected_flags": [
+    "TRUST"
+  ],
+  "reason": "현재 소유자가 수탁자(신탁회사): 위탁자와 맺은 임대차는 신탁회사 동의 없으면 대항 불가"
+}

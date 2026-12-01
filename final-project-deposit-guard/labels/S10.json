@@ -1,0 +1,198 @@
+{
+  "sample_id": "S10",
+  "scenario": "근저당 2건 전부 말소(실제로는 무담보)",
+  "pdf": "samples/S10.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1156-2015-006120",
+      "address": "서울특별시 영등포구 당산동3가 385",
+      "building_name": "당산리버오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 305.79
+        },
+        {
+          "floor": "3층",
+          "area_m2": 306.39
+        },
+        {
+          "floor": "4층",
+          "area_m2": 302.19
+        },
+        {
+          "floor": "5층",
+          "area_m2": 304.59
+        },
+        {
+          "floor": "6층",
+          "area_m2": 301.29
+        },
+        {
+          "floor": "7층",
+          "area_m2": 304.14
+        },
+        {
+          "floor": "8층",
+          "area_m2": 305.57
+        },
+        {
+          "floor": "9층",
+          "area_m2": 301.78
+        },
+        {
+          "floor": "10층",
+          "area_m2": 299.89
+        },
+        {
+          "floor": "11층",
+          "area_m2": 303.44
+        },
+        {
+          "floor": "12층",
+          "area_m2": 300.72
+        },
+        {
+          "floor": "13층",
+          "area_m2": 303.86
+        },
+        {
+          "floor": "14층",
+          "area_m2": 305.43
+        }
+      ],
+      "household_count": null,
+      "unit": "제7층 제710호",
+      "exclusive_area_m2": 24.02
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2015-12-14",
+        "receipt_no": "제52201호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사당산개발",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2016-08-01",
+        "receipt_no": "제31140호",
+        "cause_date": "2016-07-11",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "임수빈",
+        "authority": null,
+        "trust_no": null,
+        "price": 170000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2016-08-01",
+        "receipt_no": "제31141호",
+        "cause_date": "2016-08-01",
+        "cause": "설정계약",
+        "max_claim": 120000000,
+        "debtor": "임수빈",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": true
+      },
+      {
+        "rank": "2",
+        "purpose": "1번근저당권설정등기말소",
+        "receipt_date": "2018-12-05",
+        "receipt_no": "제50322호",
+        "cause_date": "2018-12-05",
+        "cause": "해지",
+        "max_claim": null,
+        "debtor": null,
+        "creditor_role": null,
+        "creditor": null,
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": "1",
+        "cancelled": false
+      },
+      {
+        "rank": "3",
+        "purpose": "근저당권설정",
+        "receipt_date": "2019-02-20",
+        "receipt_no": "제7718호",
+        "cause_date": "2019-02-20",
+        "cause": "설정계약",
+        "max_claim": 36000000,
+        "debtor": "임수빈",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": true
+      },
+      {
+        "rank": "4",
+        "purpose": "3번근저당권설정등기말소",
+        "receipt_date": "2023-06-30",
+        "receipt_no": "제28815호",
+        "cause_date": "2023-06-30",
+        "cause": "해지",
+        "max_claim": null,
+        "debtor": null,
+        "creditor_role": null,
+        "creditor": null,
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": "3",
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "임수빈",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 0,
+    "active_mortgage_total": 0,
+    "mortgage_to_market_ratio": 0.0,
+    "cancelled_entry_count": 2,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": null
+  },
+  "user_inputs": {
+    "market_price": 210000000,
+    "deposit": 10000000,
+    "monthly_rent": 620000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "상대적 안전",
+  "expected_flags": [
+    "ALL_MORTGAGES_CANCELLED"
+  ],
+  "reason": "을구 1·3번 근저당 모두 말소됨: 살아있는 담보 없음"
+}

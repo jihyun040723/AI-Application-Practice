@@ -1,0 +1,142 @@
+{
+  "sample_id": "S02",
+  "scenario": "채권최고액이 시세의 20%인 소액 근저당",
+  "pdf": "samples/S02.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1102-2020-007712",
+      "address": "서울특별시 동작구 상도동 512-7",
+      "building_name": "상도스카이오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 303.3
+        },
+        {
+          "floor": "3층",
+          "area_m2": 305.15
+        },
+        {
+          "floor": "4층",
+          "area_m2": 301.57
+        },
+        {
+          "floor": "5층",
+          "area_m2": 299.78
+        },
+        {
+          "floor": "6층",
+          "area_m2": 298.89
+        },
+        {
+          "floor": "7층",
+          "area_m2": 302.94
+        },
+        {
+          "floor": "8층",
+          "area_m2": 300.47
+        },
+        {
+          "floor": "9층",
+          "area_m2": 303.73
+        },
+        {
+          "floor": "10층",
+          "area_m2": 300.86
+        },
+        {
+          "floor": "11층",
+          "area_m2": 299.43
+        },
+        {
+          "floor": "12층",
+          "area_m2": 298.71
+        }
+      ],
+      "household_count": null,
+      "unit": "제8층 제805호",
+      "exclusive_area_m2": 23.8
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2020-02-17",
+        "receipt_no": "제6630호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사상도개발",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2021-06-10",
+        "receipt_no": "제21455호",
+        "cause_date": "2021-05-20",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "이서연",
+        "authority": null,
+        "trust_no": null,
+        "price": 195000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2022-09-01",
+        "receipt_no": "제30217호",
+        "cause_date": "2022-09-01",
+        "cause": "설정계약",
+        "max_claim": 44000000,
+        "debtor": "이서연",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "이서연",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 1,
+    "active_mortgage_total": 44000000,
+    "mortgage_to_market_ratio": 0.2,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": "2022-09-01"
+  },
+  "user_inputs": {
+    "market_price": 220000000,
+    "deposit": 10000000,
+    "monthly_rent": 600000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "상대적 안전",
+  "expected_flags": [
+    "MORTGAGE_LOW"
+  ],
+  "reason": "근저당 44,000,000 / 시세 220,000,000 = 20%"
+}

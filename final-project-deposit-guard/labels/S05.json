@@ -1,0 +1,123 @@
+{
+  "sample_id": "S05",
+  "scenario": "갑구에 권리자가 국인 압류",
+  "pdf": "samples/S05.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1144-2016-004418",
+      "address": "서울특별시 성북구 안암동5가 102-34",
+      "building_name": "안암하우스오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 306.1
+        },
+        {
+          "floor": "3층",
+          "area_m2": 302.05
+        },
+        {
+          "floor": "4층",
+          "area_m2": 300.02
+        },
+        {
+          "floor": "5층",
+          "area_m2": 303.51
+        },
+        {
+          "floor": "6층",
+          "area_m2": 305.25
+        },
+        {
+          "floor": "7층",
+          "area_m2": 306.12
+        },
+        {
+          "floor": "8층",
+          "area_m2": 306.56
+        }
+      ],
+      "household_count": null,
+      "unit": "제3층 제301호",
+      "exclusive_area_m2": 19.83
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2016-05-19",
+        "receipt_no": "제18802호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사안암건설",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2018-08-08",
+        "receipt_no": "제29931호",
+        "cause_date": "2018-07-20",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "최지훈",
+        "authority": null,
+        "trust_no": null,
+        "price": 152000000,
+        "cancelled": false
+      },
+      {
+        "rank": "3",
+        "purpose": "압류",
+        "receipt_date": "2025-08-20",
+        "receipt_no": "제31244호",
+        "cause_date": "2025-08-18",
+        "cause": "압류",
+        "holder_role": "권리자",
+        "holder": "국",
+        "authority": "성북세무서",
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "최지훈",
+    "owner_is_trustee": false,
+    "has_seizure": true,
+    "active_mortgage_count": 0,
+    "active_mortgage_total": 0,
+    "mortgage_to_market_ratio": 0.0,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": null
+  },
+  "user_inputs": {
+    "market_price": 180000000,
+    "deposit": 10000000,
+    "monthly_rent": 480000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "위험",
+  "expected_flags": [
+    "SEIZURE"
+  ],
+  "reason": "국세 압류: 체납 세금이 보증금보다 먼저 배당될 수 있음"
+}

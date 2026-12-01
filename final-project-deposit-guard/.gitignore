@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------
+# REAL DOCUMENTS: never commit (names, resident numbers, addresses)
+# ---------------------------------------------------------------
+real/
+uploads/
+# Any scan/photo/PDF anywhere in this project is ignored by default,
+# so a real 등기부 dropped in the wrong folder still stays out.
+# Only the synthetic samples and README screenshots are let back in.
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.webp
+*.PDF
+*.PNG
+*.JPG
+*.JPEG
+*.HEIC
+*.WEBP
+!samples/*.pdf
+!docs/screenshots/*.png
+
+# ---------------------------------------------------------------
+# Local development records
+# ---------------------------------------------------------------
+docs/DEVLOG.md
+CLAUDE.md
+
+# ---------------------------------------------------------------
+# Secrets: HTTPS private key made by tools/make_cert.py
+# ---------------------------------------------------------------
+.cert/
+
+# ---------------------------------------------------------------
+# Environment / caches
+# ---------------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------
+# Large or regenerable
+# ---------------------------------------------------------------
+# Korean OCR data (~30MB): see run.bat / README for download
+tessdata/
+# Photo-like test images (~100MB): python tools/make_photos.py
+samples_photo/
+samples_photo_medium/
+samples_photo_hard/

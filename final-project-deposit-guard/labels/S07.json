@@ -1,0 +1,100 @@
+{
+  "sample_id": "S07",
+  "scenario": "다가구 12세대, 선순위 보증금 미상",
+  "pdf": "samples/S07.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "건물",
+      "unique_no": "1146-2014-012205",
+      "address": "서울특별시 관악구 신림동 1532-8",
+      "building_name": null,
+      "structure": "철근콘크리트구조",
+      "usage": "다가구주택",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 118.2
+        },
+        {
+          "floor": "2층",
+          "area_m2": 123.33
+        },
+        {
+          "floor": "3층",
+          "area_m2": 122.16
+        },
+        {
+          "floor": "4층",
+          "area_m2": 126.08
+        }
+      ],
+      "household_count": 12,
+      "unit": null,
+      "exclusive_area_m2": null
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2014-10-06",
+        "receipt_no": "제40215호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "한상우",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "근저당권설정",
+        "receipt_date": "2019-07-01",
+        "receipt_no": "제27788호",
+        "cause_date": "2019-07-01",
+        "cause": "설정계약",
+        "max_claim": 360000000,
+        "debtor": "한상우",
+        "creditor_role": "근저당권자",
+        "creditor": "주식회사한빛은행",
+        "jeonse_deposit": null,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "한상우",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 1,
+    "active_mortgage_total": 360000000,
+    "mortgage_to_market_ratio": 0.3,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 0,
+    "earliest_active_mortgage_date": "2019-07-01"
+  },
+  "user_inputs": {
+    "market_price": 1200000000,
+    "deposit": 30000000,
+    "monthly_rent": 500000,
+    "contract_date": "2026-12-01",
+    "other_tenants": {
+      "count": 11,
+      "deposit_total": null,
+      "all_small_tenants": null
+    }
+  },
+  "expected_grade": "주의",
+  "expected_flags": [
+    "MULTI_HOUSEHOLD_UNKNOWN_SENIOR_DEPOSIT"
+  ],
+  "reason": "다가구는 다른 세대 보증금이 등기부에 안 나옴: 선순위 보증금 확인 전까지 판정 보류"
+}

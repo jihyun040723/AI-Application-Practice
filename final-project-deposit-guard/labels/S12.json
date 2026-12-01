@@ -1,0 +1,142 @@
+{
+  "sample_id": "S12",
+  "scenario": "을구에 선순위 전세권",
+  "pdf": "samples/S12.pdf",
+  "base_date": "2026-12-01",
+  "record": {
+    "property": {
+      "building_kind": "집합건물",
+      "unique_no": "1141-2019-005573",
+      "address": "서울특별시 서대문구 창천동 18-40",
+      "building_name": "신촌아트오피스텔",
+      "structure": "철근콘크리트구조",
+      "usage": "오피스텔",
+      "floors": [
+        {
+          "floor": "1층",
+          "area_m2": 312.45
+        },
+        {
+          "floor": "2층",
+          "area_m2": 302.43
+        },
+        {
+          "floor": "3층",
+          "area_m2": 300.21
+        },
+        {
+          "floor": "4층",
+          "area_m2": 303.6
+        },
+        {
+          "floor": "5층",
+          "area_m2": 300.8
+        },
+        {
+          "floor": "6층",
+          "area_m2": 303.9
+        },
+        {
+          "floor": "7층",
+          "area_m2": 305.45
+        },
+        {
+          "floor": "8층",
+          "area_m2": 301.72
+        },
+        {
+          "floor": "9층",
+          "area_m2": 299.86
+        },
+        {
+          "floor": "10층",
+          "area_m2": 298.93
+        },
+        {
+          "floor": "11층",
+          "area_m2": 302.96
+        },
+        {
+          "floor": "12층",
+          "area_m2": 304.98
+        }
+      ],
+      "household_count": null,
+      "unit": "제10층 제1004호",
+      "exclusive_area_m2": 28.7
+    },
+    "gapgu": [
+      {
+        "rank": "1",
+        "purpose": "소유권보존",
+        "receipt_date": "2019-01-28",
+        "receipt_no": "제3304호",
+        "cause_date": null,
+        "cause": null,
+        "holder_role": "소유자",
+        "holder": "주식회사신촌디앤씨",
+        "authority": null,
+        "trust_no": null,
+        "price": null,
+        "cancelled": false
+      },
+      {
+        "rank": "2",
+        "purpose": "소유권이전",
+        "receipt_date": "2019-06-03",
+        "receipt_no": "제20871호",
+        "cause_date": "2019-05-17",
+        "cause": "매매",
+        "holder_role": "소유자",
+        "holder": "배유나",
+        "authority": null,
+        "trust_no": null,
+        "price": 188000000,
+        "cancelled": false
+      }
+    ],
+    "eulgu": [
+      {
+        "rank": "1",
+        "purpose": "전세권설정",
+        "receipt_date": "2025-01-15",
+        "receipt_no": "제2298호",
+        "cause_date": "2025-01-10",
+        "cause": "설정계약",
+        "max_claim": null,
+        "debtor": null,
+        "creditor_role": "전세권자",
+        "creditor": "문가영",
+        "jeonse_deposit": 150000000,
+        "joint_collateral": null,
+        "target_rank": null,
+        "cancelled": false
+      }
+    ],
+    "issue_date": "2026-12-01"
+  },
+  "summary": {
+    "current_owner": "배유나",
+    "owner_is_trustee": false,
+    "has_seizure": false,
+    "active_mortgage_count": 0,
+    "active_mortgage_total": 0,
+    "mortgage_to_market_ratio": 0.0,
+    "cancelled_entry_count": 0,
+    "joint_collateral": false,
+    "senior_jeonse_total": 150000000,
+    "earliest_active_mortgage_date": null
+  },
+  "user_inputs": {
+    "market_price": 200000000,
+    "deposit": 10000000,
+    "monthly_rent": 550000,
+    "contract_date": "2026-12-01",
+    "other_tenants": null
+  },
+  "expected_grade": "위험",
+  "expected_flags": [
+    "SENIOR_JEONSE"
+  ],
+  "reason": "전세권 150,000,000이 먼저 배당: 시세의 75%가 이미 선순위"
+}
