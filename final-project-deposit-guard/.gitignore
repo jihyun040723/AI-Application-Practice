@@ -20,6 +20,7 @@ uploads/
 *.WEBP
 !samples/*.pdf
 !docs/screenshots/*.png
+!docs/qr.png
 
 # ---------------------------------------------------------------
 # Local development records
