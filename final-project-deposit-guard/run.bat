@@ -30,4 +30,4 @@ if not exist "samples_photo\S01_p1.png" (
     ".venv\Scripts\python.exe" tools\make_photos.py --level mild
 )
 
-".venv\Scripts\python.exe" -m streamlit run app.py %*
+".venv\Scripts\python.exe" -m streamlit run app.py --server.address localhost %*

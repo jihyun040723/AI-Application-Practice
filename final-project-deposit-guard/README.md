@@ -102,7 +102,7 @@ py -3.11 -m venv .venv
 **2. 실행**
 
 ```
-.\.venv\Scripts\python -m streamlit run app.py
+.\.venv\Scripts\python -m streamlit run app.py --server.address localhost
 ```
 
 브라우저에서 `http://localhost:8501`을 엽니다. 다음부터는 `run.bat`을 더블클릭해도 됩니다.
@@ -130,7 +130,8 @@ PC와 폰을 같은 와이파이에 연결하고 실행합니다.
 
 ```
 .\.venv\Scripts\python tools\make_cert.py
-.un_phone.bat
+.
+un_phone.bat
 ```
 
 창에 나오는 주소(예: `https://192.168.0.12:8501`)를 폰 브라우저에 입력합니다. 처음에 "비공개 연결이 아님" 경고가 나오면 **고급 → 계속**을 누릅니다. 폰 브라우저는 https 주소에서만 카메라를 허용해서 인증서를 만듭니다. 연결이 안 되면 Windows 방화벽에서 Python의 접속을 허용해 주세요.

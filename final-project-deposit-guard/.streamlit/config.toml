@@ -1,6 +1,6 @@
 [server]
-# run.bat: this PC only. run_phone.bat overrides with --server.address 0.0.0.0
-address = "localhost"
+# Bind address is passed on the command line (run.bat: localhost, run_phone.bat: 0.0.0.0)
+# so the same config also works when deployed to Streamlit Community Cloud.
 port = 8501
 headless = true
 # 등기부 사진 4장 + PDF 여유분 (MB)
