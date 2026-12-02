@@ -63,6 +63,9 @@ st.markdown("""
 def man(won: int | None, digits: int = 0) -> str:
     if won is None:
         return "미상"
+    if won >= 100_000_000 and not digits:          # 350,000,000 -> 3억 5,000만원
+        eok, rest = divmod(round(won / MAN), 10_000)
+        return f"{eok:,}억 {rest:,}만원" if rest else f"{eok:,}억원"
     v = won / MAN
     return f"{v:,.{digits}f}만원" if digits else f"{round(v):,}만원"
 
@@ -589,16 +592,25 @@ def households_chart(reg: ExtractionResult, inp: UserInputs, d):
 
     color = alt.Scale(domain=["내 최우선변제", "회수 예상액"], range=["#D9480F", "#1C7ED6"])
     base = alt.Chart(df).encode(
-        x=alt.X("세대 수:Q", scale=alt.Scale(domain=[1, top]), axis=alt.Axis(tickMinStep=1)),
-        y=alt.Y("금액(만원):Q", scale=alt.Scale(domain=[0, inp.deposit / MAN * 1.1])),
-        color=alt.Color("구분:N", scale=color, legend=alt.Legend(orient="bottom", title=None)))
-    lines = base.mark_line(strokeWidth=3, interpolate="step-after")
+        x=alt.X("세대 수:Q", scale=alt.Scale(domain=[1, top]), axis=alt.Axis(tickMinStep=1),
+                title="건물 전체 세대 수"),
+        y=alt.Y("금액(만원):Q", scale=alt.Scale(domain=[0, inp.deposit / MAN * 1.1]),
+                title="금액 (만원)"),
+        color=alt.Color("구분:N", scale=color, legend=alt.Legend(orient="bottom", title=None, symbolOpacity=1)))
+    # recovery drawn wide and pale underneath, priority thin on top: both stay
+    # visible even where they coincide (e.g. nothing left after the mortgage)
+    rec_line = base.transform_filter(alt.datum["구분"] == "회수 예상액").mark_line(
+        strokeWidth=7, opacity=0.35, interpolate="step-after")
+    pri_line = base.transform_filter(alt.datum["구분"] == "내 최우선변제").mark_line(
+        strokeWidth=2.5, interpolate="step-after")
+    lines = rec_line + pri_line
     pts = base.transform_filter(alt.datum["세대 수"] == n_sel).mark_point(size=120, filled=True)
     deposit_rule = alt.Chart(pd.DataFrame({"y": [inp.deposit / MAN], "t": ["내 보증금"]})).mark_rule(
-        strokeDash=[6, 4], color="#868E96").encode(y="y:Q")
+        strokeDash=[6, 4], color="#868E96").encode(y=alt.Y("y:Q", title="금액 (만원)"))
     deposit_txt = alt.Chart(pd.DataFrame({"y": [inp.deposit / MAN], "t": ["내 보증금"], "x": [top]})).mark_text(
-        align="right", dy=-7, color="#868E96").encode(x="x:Q", y="y:Q", text="t:N")
-    sel_rule = alt.Chart(pd.DataFrame({"x": [n_sel]})).mark_rule(color="#495057").encode(x="x:Q")
+        align="right", dy=-7, color="#868E96").encode(x=alt.X("x:Q", title="건물 전체 세대 수"),
+                                                      y=alt.Y("y:Q", title="금액 (만원)"), text="t:N")
+    sel_rule = alt.Chart(pd.DataFrame({"x": [n_sel]})).mark_rule(color="#495057").encode(x=alt.X("x:Q", title="건물 전체 세대 수"))
     st.altair_chart((lines + pts + deposit_rule + deposit_txt + sel_rule).properties(height=300),
                     width="stretch")
     if inp.deposit > threshold:
