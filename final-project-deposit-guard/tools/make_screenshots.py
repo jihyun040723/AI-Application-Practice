@@ -45,7 +45,9 @@ def wait_idle(page: Page, timeout: float = 90):
     time.sleep(0.4)
     end = time.time() + timeout
     while time.time() < end:
-        if not page.locator('[data-testid="stStatusWidget"]').is_visible():
+        # the app hides Streamlit's header (and its status widget), so read the
+        # script state Streamlit keeps on the app root instead
+        if page.locator('[data-test-script-state="notRunning"]').count():
             time.sleep(0.6)       # let charts/fonts settle
             return
         time.sleep(0.3)
@@ -68,9 +70,9 @@ def page_top(page: Page):
 
 def to_report(page: Page):
     """Click 진단하기 and wait until the old step-2 widgets are really gone."""
-    page.get_by_role("button", name="진단하기 →").click()
+    page.get_by_role("button", name="진단하기", exact=True).click()
     expect(page.get_by_text("왜 이 등급인가요?")).to_be_visible(timeout=60_000)
-    expect(page.get_by_role("button", name="진단하기 →")).to_have_count(0, timeout=60_000)
+    expect(page.get_by_role("button", name="진단하기", exact=True)).to_have_count(0, timeout=60_000)
     wait_idle(page)
     page.add_style_tag(content=SHOT_CSS)
     page_top(page)
@@ -107,7 +109,7 @@ def run_demo(page: Page, base: str, sid: str, mode: str):
     page.goto(base)
     expect(page.get_by_text("자취도우미").first).to_be_visible(timeout=60_000)
     wait_idle(page)
-    page.get_by_role("tab", name=re.compile("예시로 체험")).click()
+    page.get_by_role("tab", name=re.compile("예시 체험")).click()
     page.locator('[data-testid="stSelectbox"]').filter(has_text="예시").click()
     page.get_by_role("option", name=re.compile(rf"^{sid}")).click()
     wait_idle(page)
@@ -140,8 +142,8 @@ def main():
             # 01 input with the demo tab open
             run_demo(page, base, RISK_SAMPLE, "PDF")
             page_top(page)
-            shot_between(page, page.get_by_text("1/3 · 입력"),
-                         page.get_by_role("heading", name="2. 계약 정보"), OUT / "01_input.png")
+            shot_between(page, page.locator(".appbar"), page.locator(".st-key-card_info"),
+                         OUT / "01_input.png")
             print("01_input.png")
 
             # 02 confirm screen from the photo (OCR) version: yellow boxes + source lines
@@ -150,7 +152,7 @@ def main():
             expect(page.get_by_text("추출 결과 확인").first).to_be_visible(timeout=120_000)
             expect(page.get_by_role("button", name="이 예시로 체험하기")).to_have_count(0, timeout=60_000)
             wait_idle(page)
-            shot_between(page, page.get_by_role("heading", name="갑구 · 소유권"),
+            shot_between(page, page.locator(".st-key-card_gapgu"),
                          page.get_by_role("button", name="+ 근저당 추가"), OUT / "02_confirm.png")
             print("02_confirm.png")
 
@@ -160,8 +162,7 @@ def main():
             expect(page.get_by_text("추출 결과 확인").first).to_be_visible(timeout=120_000)
             wait_idle(page)
             to_report(page)
-            shot_between(page, page.get_by_text("3/3 · 진단 리포트"),
-                         page.get_by_role("heading", name=re.compile("세대가 많을수록")),
+            shot_between(page, page.locator(".appbar"), page.locator(".st-key-card_chart"),
                          OUT / "03_report_risk.png")
             print("03_report_risk.png")
 
@@ -170,13 +171,11 @@ def main():
             for _ in range(10):           # 15 -> 25 households
                 slider.press("ArrowRight")
             wait_idle(page)
-            shot_between(page, page.get_by_role("heading", name=re.compile("세대가 많을수록")),
-                         page.get_by_role("heading", name=re.compile("협상 카드")),
+            shot_between(page, page.locator(".st-key-card_chart"), page.locator(".st-key-card_nego"),
                          OUT / "04_slider.png")
             print("04_slider.png")
 
-            shot_between(page, page.get_by_role("heading", name=re.compile("협상 카드")),
-                         page.get_by_text(re.compile("^⚖️ 이 결과는")),
+            shot_between(page, page.locator(".st-key-card_nego"), page.locator(".legal"),
                          OUT / "05_negotiation.png")
             print("05_negotiation.png")
 
@@ -186,8 +185,7 @@ def main():
             expect(page.get_by_text("추출 결과 확인").first).to_be_visible(timeout=120_000)
             wait_idle(page)
             to_report(page)
-            shot_between(page, page.get_by_text("3/3 · 진단 리포트"),
-                         page.get_by_role("heading", name=re.compile("세대가 많을수록")),
+            shot_between(page, page.locator(".appbar"), page.locator(".st-key-card_chart"),
                          OUT / "06_report_safe.png")
             print("06_report_safe.png")
             browser.close()
