@@ -157,6 +157,7 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 .dot {flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 6px;}
 .d-danger {background: var(--danger);} .d-caution {background: var(--caution);}
 .d-safe {background: var(--safe);} .d-pending {background: var(--pending);} .d-warn {background: #FFC53D;}
+.d-info {background: var(--primary);}
 .reason b {font-size: 15px; color: var(--text); line-height: 1.5; font-weight: 600;}
 .ev {font-size: 12px; color: var(--muted); background: var(--field); border-radius: 10px; padding: 8px 10px;
   margin-top: 6px; line-height: 1.5; word-break: break-all;}
@@ -328,7 +329,7 @@ def step_input():
             md('<div class="note">가상 인물·가상 주소로 만든 예시 등기부로 전체 흐름을 체험해요.</div>')
             sid = st.selectbox("예시", list(labels),
                                format_func=lambda s: f"{s} · {labels[s]['scenario']}", key="demo_sid")
-            has_photo = (ROOT / "samples_photo" / f"{sid}_p1.png").exists() and ocr["available"]
+            has_photo = ocr["available"]
             mode = st.radio("어떤 파일로?", ["사진(OCR)", "PDF"] if has_photo else ["PDF"],
                             horizontal=True, key="demo_mode",
                             help="사진을 고르면 촬영본을 올린 것과 똑같이 OCR로 읽어요.")
@@ -378,6 +379,23 @@ def step_input():
             start_reading(docs)
 
 
+def demo_photos(pdf_path: Path, sid: str) -> list[tuple[str, bytes]]:
+    """Photo-like PNGs of a sample PDF, made in memory (same effect as tools/make_photos.py)."""
+    import random
+    import pypdfium2 as pdfium
+    from tools.make_photos import LEVELS, photo_effect
+    cfg = LEVELS["mild"]
+    pdf = pdfium.PdfDocument(str(pdf_path))
+    out = []
+    for i in range(len(pdf)):
+        page = pdf[i].render(scale=cfg["dpi"] / 72).to_pil()
+        buf = io.BytesIO()
+        photo_effect(page, random.Random(f"{sid}-{i}-mild"), cfg).save(buf, "PNG")
+        out.append((f"{sid}_p{i + 1}.png", buf.getvalue()))
+    pdf.close()
+    return out
+
+
 def prefill_demo(sid: str, mode: str):
     lab = load_labels()[sid]
     u = lab["user_inputs"]
@@ -394,6 +412,10 @@ def prefill_demo(sid: str, mode: str):
         paths = [ROOT / lab["pdf"]]
     else:
         paths = sorted((ROOT / "samples_photo").glob(f"{sid}_p*.png"))
+        if not paths:
+            st.session_state.demo_docs = demo_photos(ROOT / lab["pdf"], sid)
+            st.session_state.demo_pending = True
+            return
     st.session_state.demo_docs = [(p.name, p.read_bytes()) for p in paths]
     st.session_state.demo_pending = True
 
@@ -663,7 +685,8 @@ def step_report():
         sec("왜 이 등급인가요?")
         items = []
         for h in d.rules:
-            dot = "d-warn" if h.rule.startswith("W_") else f"d-{GRADE_CLASS[h.grade]}"
+            dot = ("d-warn" if h.rule.startswith("W_") else "d-info" if h.rule.startswith("I_")
+                   else f"d-{GRADE_CLASS[h.grade]}")
             evs = "".join(f'<div class="ev">{esc(ev)}</div>' for ev in h.evidence if ev)
             items.append(f'<div class="reason"><span class="dot {dot}"></span><div><b>{esc(h.message)}</b>{evs}</div></div>')
         md("".join(items))
@@ -722,7 +745,7 @@ def households_chart(reg: ExtractionResult, inp: UserInputs, d):
         if reg.building_kind.value == "집합건물":
             callout("오피스텔·아파트는 호실마다 따로 등기되어 다른 호실 세대 수와 무관해요. "
                     "아래는 같은 조건의 다가구였다면 어떻게 되는지 보여 주는 비교예요.", "info")
-        threshold, limit = SMALL_TENANT[inp.region]
+        threshold, limit = d.number("소액임차인 기준").value, d.number("최우선변제 한도").value
         house = d.number("주택가액").value
         mort = None if reg.mortgages is None or any(m.max_claim.value is None for m in reg.mortgages) \
             else sum(m.max_claim.value for m in reg.mortgages)
