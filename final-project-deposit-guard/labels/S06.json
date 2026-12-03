@@ -152,9 +152,9 @@
     "contract_date": "2026-12-01",
     "other_tenants": null
   },
-  "expected_grade": "위험",
+  "expected_grade": "주의",
   "expected_flags": [
     "RECENT_OWNER_SAME_DAY_MORTGAGE"
   ],
-  "reason": "기준일 2개월 전 소유권 이전과 같은 날 근저당(접수번호 연속): 대출 끼고 산 갭투자 패턴"
+  "reason": "기준일 2개월 전 소유권 이전과 같은 날 근저당(접수번호 연속). 등급표상 '소유권 변경 6개월 내'는 주의"
 }

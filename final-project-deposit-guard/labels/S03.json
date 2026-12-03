@@ -141,8 +141,8 @@
   },
   "user_inputs": {
     "market_price": 200000000,
-    "deposit": 20000000,
-    "monthly_rent": 500000,
+    "deposit": 70000000,
+    "monthly_rent": 300000,
     "contract_date": "2026-12-01",
     "other_tenants": null
   },
@@ -150,5 +150,5 @@
   "expected_flags": [
     "MORTGAGE_RATIO_HIGH"
   ],
-  "reason": "근저당 140,000,000 / 시세 200,000,000 = 70%"
+  "reason": "근저당 1억4천 / 시세 2억 = 70%. 낙찰가 1억4천이 근저당에 다 가고, 반전세 보증금 7천만원 중 최우선변제(2023-02-14 설정 -> 2021-05-11 기준, 한도 5천만원)만 돌아옴"
 }

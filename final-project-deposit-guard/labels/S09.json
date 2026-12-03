@@ -1,6 +1,6 @@
 {
   "sample_id": "S09",
-  "scenario": "근저당 설정일이 2008년(소액임차인 기준 시점 경고)",
+  "scenario": "근저당 설정일이 2008년(소액임차인 기준 시점)",
   "pdf": "samples/S09.pdf",
   "base_date": "2026-12-01",
   "record": {
@@ -91,7 +91,7 @@
         "receipt_no": "제10433호",
         "cause_date": "2008-03-14",
         "cause": "설정계약",
-        "max_claim": 60000000,
+        "max_claim": 90000000,
         "debtor": "서민재",
         "creditor_role": "근저당권자",
         "creditor": "주식회사한빛은행",
@@ -108,23 +108,23 @@
     "owner_is_trustee": false,
     "has_seizure": false,
     "active_mortgage_count": 1,
-    "active_mortgage_total": 60000000,
-    "mortgage_to_market_ratio": 0.3,
+    "active_mortgage_total": 90000000,
+    "mortgage_to_market_ratio": 0.5625,
     "cancelled_entry_count": 0,
     "joint_collateral": false,
     "senior_jeonse_total": 0,
     "earliest_active_mortgage_date": "2008-03-14"
   },
   "user_inputs": {
-    "market_price": 200000000,
+    "market_price": 160000000,
     "deposit": 50000000,
     "monthly_rent": 300000,
     "contract_date": "2026-12-01",
     "other_tenants": null
   },
-  "expected_grade": "주의",
+  "expected_grade": "위험",
   "expected_flags": [
     "OLD_BASE_DATE"
   ],
-  "reason": "소액임차인 판단은 최선순위 담보물권 설정일(2008-03-14) 기준: 당시 서울 4천만원 이하만 해당, 보증금 5천만원은 지금 기준으론 소액이어도 최우선변제 대상 아님"
+  "reason": "소액임차인 판단은 최선순위 담보물권 설정일(2008-03-14) 기준: 당시 서울 4천만원 이하만 해당. 보증금 5천만원은 지금 기준(1억6,500만원)으론 소액이라 전액 최우선변제처럼 보이지만, 실제로는 낙찰가 1억1,200만원에서 근저당 9천만원을 뺀 2,200만원만 남음"
 }

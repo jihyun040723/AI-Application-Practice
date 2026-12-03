@@ -129,8 +129,8 @@
   },
   "user_inputs": {
     "market_price": 200000000,
-    "deposit": 10000000,
-    "monthly_rent": 550000,
+    "deposit": 80000000,
+    "monthly_rent": 300000,
     "contract_date": "2026-12-01",
     "other_tenants": null
   },
@@ -138,5 +138,5 @@
   "expected_flags": [
     "SENIOR_JEONSE"
   ],
-  "reason": "전세권 150,000,000이 먼저 배당: 시세의 75%가 이미 선순위"
+  "reason": "전세권 1억5천이 먼저 배당되어 낙찰가 1억4천에서 남는 돈 없음. 반전세 보증금 8천만원 중 최우선변제 한도 5,500만원만 돌아옴"
 }
