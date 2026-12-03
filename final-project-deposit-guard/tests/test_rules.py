@@ -113,10 +113,34 @@ def test_auction_rate_is_adjustable():
     assert hi.number("주택가액").value == 180_000_000 > lo.number("주택가액").value
 
 
-def test_base_date_is_warning_only():
+def test_small_tenant_table_by_base_date():
+    import datetime as dt
+    from core.rules import small_tenant_rule
+    d = dt.date.fromisoformat
+    assert (small_tenant_rule("seoul", d("2020-03-16")).threshold,
+            small_tenant_rule("seoul", d("2020-03-16")).limit) == (110_000_000, 37_000_000)
+    assert small_tenant_rule("seoul", d("2008-03-14")).limit == 16_000_000      # 2001-09-15 table
+    assert small_tenant_rule("seoul", d("2023-02-20")).limit == 50_000_000      # day before revision
+    assert small_tenant_rule("seoul", d("2023-02-21")).limit == 55_000_000
+    assert small_tenant_rule("seoul", None).limit == 55_000_000                 # no 담보물권
+    assert small_tenant_rule("seoul", d("1980-01-01")).limit == 0               # before the system
+    r = small_tenant_rule("metro", d("2017-01-01"))                            # 파주·이천·평택 = 그 밖
+    assert r.ambiguous and r.limit == 17_000_000
+
+
+def test_old_base_date_changes_the_result():
+    # S09: 2008 mortgage -> 2001 table (4,000만 이하만 소액). Deposit 5,000만 gets no
+    # priority; only what is left after the mortgage comes back.
     d = run("S09")
-    assert any("2008-03-14" in w for w in d.warnings)
-    assert all(h.grade == SAFE for h in d.rules if h.rule == "W_BASE_DATE")
+    assert d.number("소액임차인 기준").value == 40_000_000
+    assert d.recovery.value == 112_000_000 - 90_000_000 and d.grade == DANGER
+    assert any(h.rule == "I_BASE_TABLE" for h in d.rules)
+
+
+def test_s08_with_table_of_2018():
+    # comparison experiment case: deposit 1,500만, 2020 mortgage -> claims 3,700만 each
+    d = run("S08", deposit=15_000_000)
+    assert d.recovery.value == 350_000_000 * 15_000_000 // (14 * 37_000_000 + 15_000_000) == 9_849_906
 
 
 def test_unknown_amount_means_pending_not_guess():
@@ -148,9 +172,10 @@ def test_safe_deposit_cap():
     lab = LABELS["S03"]
     reg = extract_pdf(ROOT / lab["pdf"])
     inp = UserInputs.from_label(lab["user_inputs"], "seoul")
-    # 주택가액 1.4억 = 근저당 1.4억 -> only priority repayment is left: up to the 5,500만 limit
+    # 주택가액 1.4억 = 근저당 1.4억 -> only priority repayment is left: up to the limit of the
+    # table in force on 2023-02-14 (2021-05-11 table, 5,000만)
     cap = safe_deposit_cap(reg, inp)
-    assert cap == 55_000_000
+    assert cap == 50_000_000
     assert diagnose(reg, replace(inp, deposit=cap)).recovery.value >= cap
     assert diagnose(reg, replace(inp, deposit=cap + 1_000_000)).recovery.value < cap + 1_000_000
 

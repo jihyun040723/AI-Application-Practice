@@ -50,6 +50,79 @@ REGION_KO = {"seoul": "서울", "overcrowded": "과밀억제권역·세종·용�
              "metro": "광역시·안산·광주·파주·이천·평택", "other": "그 밖의 지역"}
 TABLE_SINCE = dt.date(2023, 2, 21)
 
+# Small-tenant tables by 시행일 (주택임대차보호법 시행령 제10조·제11조 and 부칙).
+# The applicable table is the one in force on the earliest 담보물권 date
+# (근저당·전세권), not the contract date.
+# SOURCE: two independent secondary compilations that agree on every amount
+# and city list for 2010-07-26 onward (realscasenote.com 연혁 표, easyzetec.com
+# 6개 구간 표; the latter cites 대통령령 제22284·25035·27078·29162·31673·33254호).
+# Rows before 2010-07-26 come from the first compilation only. Not yet checked
+# against the law.go.kr original text.
+#
+# Tiers: S 서울 (pre-2001: 특별시·직할시/광역시), O 과밀억제권역, M 광역시 등, E 그 밖의 지역.
+# Our 4 regions are the 2023 groups. In older tables some cities of one region
+# fell into different tiers (e.g. 2016: 용인 = M, 화성 = E). There we take the
+# LOWER tier (worse for the tenant) and mark it with "?" so the UI can say so.
+_HISTORY: list[tuple[dt.date, dict, dict]] = [
+    (dt.date(1984, 6, 14), {"S": (3_000_000, 3_000_000), "E": (2_000_000, 2_000_000)},
+     {"seoul": "S", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(1987, 12, 1), {"S": (5_000_000, 5_000_000), "E": (4_000_000, 4_000_000)},
+     {"seoul": "S", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(1990, 2, 19), {"S": (20_000_000, 7_000_000), "E": (15_000_000, 5_000_000)},
+     {"seoul": "S", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(1995, 10, 19), {"S": (30_000_000, 12_000_000), "E": (20_000_000, 8_000_000)},
+     {"seoul": "S", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(2001, 9, 15), {"O": (40_000_000, 16_000_000), "M": (35_000_000, 14_000_000),
+                            "E": (30_000_000, 12_000_000)},
+     {"seoul": "O", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(2008, 8, 21), {"O": (60_000_000, 20_000_000), "M": (50_000_000, 17_000_000),
+                            "E": (40_000_000, 14_000_000)},
+     {"seoul": "O", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(2010, 7, 26), {"S": (75_000_000, 25_000_000), "O": (65_000_000, 22_000_000),
+                            "M": (55_000_000, 19_000_000), "E": (40_000_000, 14_000_000)},
+     {"seoul": "S", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(2014, 1, 1), {"S": (95_000_000, 32_000_000), "O": (80_000_000, 27_000_000),
+                           "M": (60_000_000, 20_000_000), "E": (45_000_000, 15_000_000)},
+     {"seoul": "S", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(2016, 3, 31), {"S": (100_000_000, 34_000_000), "O": (80_000_000, 27_000_000),
+                            "M": (60_000_000, 20_000_000), "E": (50_000_000, 17_000_000)},
+     {"seoul": "S", "overcrowded": "E?", "metro": "E?", "other": "E"}),
+    (dt.date(2018, 9, 18), {"S": (110_000_000, 37_000_000), "O": (100_000_000, 34_000_000),
+                            "M": (60_000_000, 20_000_000), "E": (50_000_000, 17_000_000)},
+     {"seoul": "S", "overcrowded": "M?", "metro": "E?", "other": "E"}),
+    (dt.date(2021, 5, 11), {"S": (150_000_000, 50_000_000), "O": (130_000_000, 43_000_000),
+                            "M": (70_000_000, 23_000_000), "E": (60_000_000, 20_000_000)},
+     {"seoul": "S", "overcrowded": "O", "metro": "M", "other": "E"}),
+    (TABLE_SINCE, {"S": SMALL_TENANT["seoul"], "O": SMALL_TENANT["overcrowded"],
+                   "M": SMALL_TENANT["metro"], "E": SMALL_TENANT["other"]},
+     {"seoul": "S", "overcrowded": "O", "metro": "M", "other": "E"}),
+]
+_TIER_KO = {"S": "서울", "O": "과밀억제권역", "M": "광역시 등", "E": "그 밖의 지역"}
+
+
+@dataclass
+class SmallTenantRule:
+    threshold: int
+    limit: int
+    since: Optional[dt.date]       # 시행일 of the table used (None = before 1984-06-14)
+    tier: str                      # Korean tier name in that table
+    ambiguous: bool                # region split across tiers in that table -> lower tier taken
+
+
+def small_tenant_rule(region: str, base: Optional[dt.date]) -> SmallTenantRule:
+    """Table in force on `base` (earliest 담보물권 date). None -> current table."""
+    if base is None:
+        base = TABLE_SINCE
+    rows = [r for r in _HISTORY if r[0] <= base]
+    if not rows:                   # priority repayment did not exist yet
+        return SmallTenantRule(0, 0, None, "제도 시행 전", False)
+    since, amounts, mapping = rows[-1]
+    code = mapping[region]
+    tier = code.rstrip("?")
+    thr, lim = amounts[tier]
+    name = "특별시·직할시" if tier == "S" and since < dt.date(2001, 9, 15) else _TIER_KO[tier]
+    return SmallTenantRule(thr, lim, since, name, code.endswith("?"))
+
 # ASSUMPTION, not data: per-unit deposit range of other households in a 다가구
 # when the user does not know them. Low end = typical monthly-rent deposit,
 # high end = some units on 전세. No official source behind these numbers -
@@ -199,7 +272,6 @@ def diagnose(reg: ExtractionResult, inp: UserInputs) -> Diagnosis:
     numbers: list[Number] = []
     warnings: list[str] = []
     missing: list[str] = []
-    threshold, limit = SMALL_TENANT[inp.region]
 
     # --- legal red flags (grade does not depend on numbers) ---
     if reg.trust.value is True:
@@ -220,8 +292,6 @@ def diagnose(reg: ExtractionResult, inp: UserInputs) -> Diagnosis:
     numbers.append(Number("주택가액", house, source="계산: 시세 × 낙찰률", estimated=True,
                           assumption="낙찰률을 가정한 값"))
     numbers.append(Number("내 보증금", inp.deposit, source="사용자 입력"))
-    numbers.append(Number("소액임차인 기준", threshold, source=f"시행령 2023-02-21 시행, {REGION_KO[inp.region]}"))
-    numbers.append(Number("최우선변제 한도", limit, source=f"시행령 2023-02-21 시행, {REGION_KO[inp.region]}"))
 
     # --- 을구 ---
     mort_total: Optional[int] = 0
@@ -250,23 +320,30 @@ def diagnose(reg: ExtractionResult, inp: UserInputs) -> Diagnosis:
             elif jeonse_total is not None:
                 jeonse_total += j.deposit.value
 
-    # --- 기준 시점 ---
-    # WARNING ONLY: the small-tenant table is the 2023-02-21 one. The statute
-    # judges "small tenant" by the date of the earliest 담보물권 (근저당·전세권),
-    # whose older tables are lower. We do NOT load the historical tables here;
-    # we only warn. Numbers below therefore may overstate priority repayment
-    # for houses with an old first mortgage.
+    # --- 기준 시점: table in force on the earliest 담보물권 date ---
     dates = [x.date for x in (reg.mortgages or []) + (reg.jeonse or [])]
     known = sorted(d.value for d in dates if d.value)
     if any(d.value is None for d in dates):
-        warnings.append("최초 담보 설정일을 읽지 못해 소액임차인 기준 시점을 확인할 수 없습니다.")
-    if known and dt.date.fromisoformat(known[0]) < TABLE_SINCE:
-        warnings.append(
-            f"최초 담보 설정일이 {known[0]}입니다. 소액임차인 여부와 최우선변제 한도는 이 날짜 당시 "
-            f"기준으로 정해지는데, 이 계산은 {TABLE_SINCE} 시행 기준을 썼습니다. 당시 기준은 더 낮아 "
-            "최우선변제를 못 받거나 더 적게 받을 수 있습니다.")
-        hits.append(RuleHit("W_BASE_DATE", SAFE, f"최초 담보 설정일 {known[0]}: 소액임차인 기준이 지금과 다를 수 있음 (경고만, 등급 미반영)",
-                            [d.source for d in dates if d.value == known[0]]))
+        missing.append("근저당·전세권 설정일")
+    base = dt.date.fromisoformat(known[0]) if known else None
+    rule = small_tenant_rule(inp.region, base)
+    threshold, limit = rule.threshold, rule.limit
+    base_src = [d.source for d in dates if d.value == known[0]] if known else []
+    when = f"{rule.since} 시행 기준" if rule.since else "1984-06-14 이전(최우선변제 제도 시행 전)"
+    why = (f"최초 담보 설정일 {base}" if base else "담보물권 없음: 현재 기준")
+    tier_note = (f"이 시기에는 {REGION_KO[inp.region]} 안에서도 시·군마다 기준이 달라 낮은 쪽({rule.tier})을 적용"
+                 if rule.ambiguous else None)
+    numbers.append(Number("소액임차인 기준", threshold, source=f"시행령 {when}, {rule.tier} ({why})",
+                          assumption=tier_note))
+    numbers.append(Number("최우선변제 한도", limit, source=f"시행령 {when}, {rule.tier} ({why})",
+                          assumption=tier_note))
+    if base and rule.since != TABLE_SINCE:
+        hits.append(RuleHit("I_BASE_TABLE", SAFE,
+                            f"소액임차인 기준은 최초 담보 설정일({base}) 당시의 {when}을 적용: "
+                            f"보증금 {_won(threshold)} 이하, 최우선변제 한도 {_won(limit)}", base_src))
+    if rule.ambiguous:
+        warnings.append(tier_note + ". 정확한 기준은 시·군을 확인하세요.")
+        hits.append(RuleHit("W_BASE_AMBIGUOUS", SAFE, tier_note, []))
 
     # --- other households (다가구 only) ---
     multi = reg.building_kind.value != "집합건물" and reg.usage.value in MULTI_UNIT_USAGES
